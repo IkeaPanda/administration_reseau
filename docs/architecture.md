@@ -24,11 +24,21 @@ Les principaux objectifs sont :
 
 L'infrastructure sera organisée autour de trois zones réseau distinctes :
 
-- **DMZ publique :** hébergement des services nécessitant une exposition contrôlée.
-- **LAN interne :** hébergement des services internes et des ressources de l'entreprise.
-- **Réseau de gestion :** administration sécurisée des serveurs et des équipements.
+| Zone | Sous-réseau | Interface | Fonction |
+|---|---|---|---|
+| DMZ publique | 192.168.10.0/24 | enp0s9 | Reverse proxy Nginx |
+| LAN interne | 192.168.20.0/24 | enp0s8 | Services internes |
+| Réseau de gestion | 192.168.56.0/24 | enp0s10 | Administration |
 
-La segmentation, le routage et les règles de filtrage seront définis dans le plan réseau.
+Une quatrième interface, `enp0s3`, sera utilisée pour la connexion NAT de la machine virtuelle à Internet.
+
+Les adresses des passerelles des trois zones sont respectivement `192.168.10.1`, `192.168.20.1` et `192.168.56.10`.
+
+La DMZ hébergera les services nécessitant une exposition contrôlée. Le LAN accueillera les services internes et les ressources de l'entreprise. Le réseau de gestion sera réservé à l'administration sécurisée.
+
+Le reverse proxy Nginx sera le point d'entrée Web public de la plateforme, tandis que les services internes ne seront pas directement exposés à Internet.
+
+La segmentation, le routage et les règles de filtrage seront définis dans le plan réseau et la matrice des flux.
 
 ## 4. Piliers techniques
 
@@ -36,8 +46,9 @@ La segmentation, le routage et les règles de filtrage seront définis dans le p
 
 - Segmentation réseau et routage entre les différentes zones.
 - Adressage IP statique.
-- Pare-feu UFW ou nftables appliquant le principe du moindre privilège.
-- Bastion SSH utilisant exclusivement des clés Ed25519.
+- Pare-feu UFW appliquant le principe du moindre privilège.
+- Bastion SSH accessible uniquement depuis le réseau de gestion.
+- Authentification SSH exclusivement par clés Ed25519.
 - Désactivation de l'authentification par mot de passe et de l'accès root direct.
 - Protection contre les intrusions avec Fail2ban.
 - Serveur DNS interne BIND9 faisant autorité pour `edutech.local`.
@@ -54,15 +65,17 @@ La segmentation, le routage et les règles de filtrage seront définis dans le p
 
 ### 4.3 Conteneurisation et reverse proxy
 
-- Déploiement d'un reverse proxy Nginx.
+- Déploiement d'un reverse proxy Nginx dans la DMZ.
 - Configuration HTTPS avec certificats SSL/TLS.
 - Utilisation de HTTP/2, du rate limiting et des en-têtes de sécurité HTTP.
+- Exposition publique des ports 80 et 443 uniquement.
 - Orchestration des services avec Docker Compose.
 - Déploiement d'une application multi-tiers comprenant :
   - Portail Web éducatif.
   - API Backend.
   - Base de données relationnelle persistante.
 - Isolation des services avec des réseaux Docker Bridge.
+- Protection des communications entre les différents composants.
 
 ### 4.4 Automatisation et sauvegardes
 
@@ -83,6 +96,8 @@ La segmentation, le routage et les règles de filtrage seront définis dans le p
 - Visualisation avec Grafana.
 - Création de tableaux de bord.
 - Configuration d'alertes sur les seuils critiques.
+
+Les interfaces d'administration de Prometheus et Grafana seront accessibles uniquement depuis le réseau de gestion.
 
 ## 5. Sécurité de l'infrastructure
 

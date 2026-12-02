@@ -1,69 +1,97 @@
-# Notes d'implémentation – EduTech Campus
+# EduTech Campus — Notes d'implémentation
 
 ## 1. Environnement
 
 - Système : Ubuntu Server 24.04
 - Hyperviseur : Oracle VirtualBox
-- Machine virtuelle existante réutilisée pour le projet
-- Configuration réseau : 4 interfaces virtuelles
+- Architecture : une VM principale avec quatre interfaces réseau
+- Pare-feu : UFW
+- Routage : assuré par Ubuntu Server
 
 ## 2. Configuration réseau actuelle
 
-| Interface | Réseau | Adresse IP |
+| Interface | Adresse IP | Rôle |
 |---|---|---|
-| enp0s3 | NAT | 10.0.2.15/24 |
-| enp0s8 | LAN | 192.168.20.1/24 |
-| enp0s9 | DMZ | 192.168.10.1/24 |
-| enp0s10 | Management | 192.168.56.10/24 |
+| enp0s3 | 10.0.2.15/24 | NAT / accès Internet |
+| enp0s8 | 192.168.20.1/24 | LAN |
+| enp0s9 | 192.168.10.1/24 | DMZ |
+| enp0s10 | 192.168.56.10/24 | Management |
 
-Passerelle par défaut : `10.0.2.2`
+Passerelle par défaut : `10.0.2.2` via `enp0s3`.
 
-Adaptateur Host-Only de l'hôte : `192.168.56.1/24`
+Les quatre interfaces sont actuellement actives.
 
-## 3. État initial de la machine
+Le réseau de gestion utilise un adaptateur Host-Only VirtualBox. L'adresse de l'adaptateur hôte est `192.168.56.1/24`.
 
-- Les quatre interfaces réseau sont actives.
-- Les adresses IP correspondent au plan réseau retenu.
-- Le routage IPv4 est activé (`net.ipv4.ip_forward = 1`).
-- UFW est actuellement inactif.
-- Une capture instantanée VirtualBox a été créée avant les modifications du projet.
+Le routage IPv4 a été activé sur le serveur.
 
-## 4. Services à déployer
+## 3. Pare-feu UFW
 
-| Service | Rôle | Zone prévue |
+UFW est actif avec les politiques par défaut suivantes :
+
+- Entrées : deny
+- Sorties : allow
+- Trafic routé : deny
+- Journalisation : activée (low)
+
+Règles actuellement configurées :
+
+| Service | Interface | Source autorisée |
 |---|---|---|
-| BIND9 | DNS interne | LAN |
-| DHCP | Attribution des adresses IP | LAN |
-| OpenLDAP | Annuaire centralisé | LAN |
-| Samba | Partage de fichiers | LAN |
-| CUPS | Gestion de l'impression | LAN |
-| Nginx | Reverse proxy HTTPS | DMZ |
-| Docker | Hébergement de l'application | LAN |
-| Prometheus | Collecte des métriques | Management |
-| Grafana | Visualisation et alertes | Management |
+| SSH (22/tcp) | enp0s10 | 192.168.56.0/24 |
+| DNS (53) | enp0s8 | 192.168.20.0/24 |
+| DNS (53) | enp0s9 | 192.168.10.0/24 |
+| DHCP (67/udp) | enp0s8 | Anywhere |
+| LDAP (636/tcp) | enp0s8 | 192.168.20.0/24 |
+| Samba (445/tcp) | enp0s8 | 192.168.20.0/24 |
+| CUPS (631/tcp) | enp0s8 | 192.168.20.0/24 |
+| Grafana (3000/tcp) | enp0s10 | 192.168.56.0/24 |
+| Prometheus (9090/tcp) | enp0s10 | 192.168.56.0/24 |
+| HTTP (80/tcp) | enp0s9 | 192.168.10.0/24 |
+| HTTPS (443/tcp) | enp0s9 | 192.168.10.0/24 |
 
-## 5. Sécurité prévue
+La règle DHCP autorise actuellement toutes les sources sur l'interface LAN. Elle devra être réévaluée lors de la configuration du service.
 
-- Politique de pare-feu restrictive.
-- Accès SSH par clé Ed25519 uniquement.
-- Connexion directe de root interdite.
-- Authentification par mot de passe SSH désactivée.
-- Fail2ban pour protéger le service SSH.
-- Accès aux services limité selon les zones réseau.
-- Réseaux Docker isolés lorsque nécessaire.
+L'accès HTTP/HTTPS est actuellement limité à la zone DMZ. L'exposition publique du serveur n'est pas encore configurée.
 
-## 6. Points à vérifier pendant l'implémentation
+La règle permettant à Prometheus de communiquer avec Node Exporter (9100/tcp) reste à ajouter lorsque le service sera déployé.
 
-- Vérifier la configuration SSH réellement active.
-- Vérifier et configurer UFW avant d'exposer les services.
-- Configurer DHCP uniquement sur l'interface LAN.
-- Restreindre l'accès aux interfaces d'administration.
-- Vérifier les règles de communication entre les zones.
-- Tester chaque service après son installation.
-- Documenter les procédures de sauvegarde et de restauration.
+## 4. Sécurité et accès distant
+
+Les mesures suivantes ont été configurées :
+
+- Connexion SSH par clé publique.
+- Connexion directe de l'utilisateur root désactivée.
+- Authentification SSH par mot de passe désactivée.
+- Authentification par clé publique activée.
+- Fail2ban installé et actif, avec une jail SSH.
+
+L'accès SSH est limité au réseau de gestion `192.168.56.0/24`.
+
+## 5. Services prévus
+
+| Zone | Services |
+|---|---|
+| DMZ | Nginx, reverse proxy HTTPS |
+| LAN | BIND9, DHCP, OpenLDAP, Samba, CUPS, application et base de données |
+| Management | SSH, Grafana, Prometheus |
+
+Ces services ne sont pas tous installés ou configurés. Leur déploiement sera documenté au fur et à mesure de l'avancement du projet.
+
+## 6. Points à réaliser
+
+- Installer et configurer BIND9.
+- Installer et configurer le serveur DHCP.
+- Déployer OpenLDAP et définir le DIT.
+- Configurer PAM et SSSD.
+- Configurer les partages Samba et les permissions.
+- Déployer CUPS.
+- Vérifier et compléter les règles UFW selon les services réellement déployés.
+- Installer Node Exporter et autoriser les communications nécessaires.
+- Tester les communications entre les différentes zones réseau.
 
 ## 7. Limites de l'environnement
 
-Le projet utilise actuellement une seule machine virtuelle avec plusieurs interfaces réseau. Cette architecture permet de simuler les différentes zones, mais ne constitue pas une infrastructure réellement redondante à haute disponibilité.
+L'infrastructure repose actuellement sur une seule machine virtuelle. Elle ne constitue donc pas une architecture hautement disponible.
 
-L'accès externe à la DMZ dépendra également de la configuration réseau de VirtualBox.
+L'exposition de services vers Internet dépend également de la configuration NAT et des redirections de ports dans VirtualBox.
