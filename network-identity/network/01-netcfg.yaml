@@ -1,0 +1,34 @@
+# Configuration reseau Netplan - EduTech Campus
+# Interfaces reseau de la VM Ubuntu Server
+
+network:
+  version: 2
+  renderer: networkd
+
+  ethernets:
+
+    # Interface NAT - Acces Internet
+    enp0s3:
+      dhcp4: true
+      dhcp6: false
+
+    # LAN interne
+    enp0s8:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - 192.168.20.1/24
+
+    # DMZ publique
+    enp0s9:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - 192.168.10.1/24
+
+    # Reseau de gestion
+    enp0s10:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - 192.168.56.10/24
