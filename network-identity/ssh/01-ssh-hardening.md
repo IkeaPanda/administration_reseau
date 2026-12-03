@@ -95,4 +95,17 @@ sudo sshd -T | grep -E 'permitrootlogin|pubkeyauthentication|passwordauthenticat
 sudo systemctl status ssh
 
 sudo fail2ban-client status sshd
+```
+
+
+\## 7. État de l'implantation
+
+
+Le service SSH est configuré avec une authentification par clé publique.
+L'accès root direct et l'authentification par mot de passe sont désactivés.
+
+Fail2ban est actif avec la prison `sshd` pour surveiller les tentatives
+de connexion.
+
+L'accès SSH est réservé au réseau de gestion.
 
