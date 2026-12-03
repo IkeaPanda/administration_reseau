@@ -134,3 +134,20 @@ sudo systemctl status slapd
 
 ldapsearch -x -H ldap://192.168.20.1 -b "dc=edutech,dc=local"
 
+ldapsearch -x -H ldaps://ldap.edutech.local -b "dc=edutech,dc=local"
+```
+
+
+
+## 8. État de l'implantation
+
+Le service OpenLDAP n'est pas encore installé ni configuré.
+
+Les éléments suivants restent à réaliser :
+
+- Installer et configurer OpenLDAP.
+- Créer la base DN `dc=edutech,dc=local`.
+- Créer les unités organisationnelles prévues.
+- Configurer les utilisateurs et les groupes.
+- Sécuriser les connexions avec TLS.
+- Vérifier l'accès à l'annuaire.
