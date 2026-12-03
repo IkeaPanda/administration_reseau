@@ -104,15 +104,22 @@ lpstat -t
 
 lpinfo -v
 
+lpstat -h 192.168.20.1 -t
 ```
 
 
 
-\## 8. État de l'implantation
+## 8. État de l'implantation
 
+Le service CUPS n'est pas encore installé ni configuré.
 
+Les éléments suivants restent à réaliser :
 
-Le service CUPS reste à déployer et à valider. Les imprimantes, files d'attente et permissions seront configurées lors de l'implantation.
+- Installer et configurer CUPS.
+- Configurer les imprimantes et les files d'attente.
+- Définir les permissions d'accès.
+- Configurer l'accès réseau sur le port 631.
+- Tester l'impression depuis un poste client du LAN.
 
 
 
