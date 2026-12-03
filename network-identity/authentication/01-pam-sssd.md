@@ -122,7 +122,23 @@ sudo systemctl status sssd
 
 sudo sssctl config-check
 
-getent passwd
+getent passwd identifiant_ldap
 
-getent group
+getent group nom_du_groupe
+```
+Ces commandes permettront de vérifier les utilisateurs et les groupes connus du système. Des tests ciblés seront effectués lorsque les comptes LDAP auront été créés.
 
+
+
+## 8. État de l'implantation
+
+L'intégration PAM/SSSD avec OpenLDAP n'est pas encore configurée.
+
+Les éléments suivants restent à réaliser :
+
+- Installer SSSD et les composants nécessaires.
+- Configurer la connexion à OpenLDAP.
+- Configurer PAM et NSS.
+- Mettre en place les certificats TLS nécessaires.
+- Vérifier l'authentification avec un compte LDAP.
+- Tester la méthode d'administration locale de secours.
