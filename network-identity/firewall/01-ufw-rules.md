@@ -64,6 +64,7 @@ Seuls les flux explicitement autorisés peuvent accéder aux services.
 
 | enp0s10 | 9090 | TCP | 192.168.56.0/24 | Prometheus |
 
+| À définir | 9100 | TCP | Serveur Prometheus | Node Exporter |
 
 
 ## 4. Justification des règles
@@ -85,6 +86,8 @@ Seuls les flux explicitement autorisés peuvent accéder aux services.
 - **HTTP/HTTPS (80/443)** : accès public au reverse proxy de la DMZ.
 
 - **Grafana (3000) et Prometheus (9090)** : supervision accessible depuis le réseau de gestion.
+
+- **Node Exporter (9100)** : collecte des métriques système par Prometheus. L'accès est limité au serveur Prometheus.
 
 
 
