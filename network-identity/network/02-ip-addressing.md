@@ -1,8 +1,8 @@
-\# Plan d'adressage IP — EduTech Campus
+# Plan d'adressage IP — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente le plan d'adressage IP de l'infrastructure EduTech Campus.
 
 
 
-\## 2. Interfaces réseau
+## 2. Interfaces réseau
 
 
 
@@ -28,7 +28,7 @@ Ce document présente le plan d'adressage IP de l'infrastructure EduTech Campus.
 
 
 
-\## 3. Sous-réseaux
+## 3. Sous-réseaux
 
 
 
@@ -44,7 +44,7 @@ Ce document présente le plan d'adressage IP de l'infrastructure EduTech Campus.
 
 
 
-\## 4. Accès Internet
+## 4. Accès Internet
 
 
 
@@ -56,15 +56,15 @@ La passerelle par défaut fournie par le réseau NAT est `10.0.2.2`.
 
 
 
-\## 5. Principes de segmentation
+## 5. Principes de segmentation
 
 
 
-\- \*\*LAN :\*\* héberge les ressources internes et les services destinés aux utilisateurs.
+- **LAN :** héberge les ressources internes et les services destinés aux utilisateurs.
 
-\- \*\*DMZ :\*\* accueille les services exposés publiquement, notamment le reverse proxy.
+- **DMZ :** accueille les services exposés publiquement, notamment le reverse proxy.
 
-\- \*\*Gestion :\*\* permet l'administration sécurisée des serveurs et équipements.
+- **Gestion :** permet l'administration sécurisée des serveurs et équipements.
 
 
 
@@ -72,7 +72,7 @@ La communication entre les zones doit être contrôlée par le pare-feu selon le
 
 
 
-\## 6. Remarques
+## 6. Remarques
 
 
 

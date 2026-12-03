@@ -1,8 +1,8 @@
-\# Matrice des flux réseau — EduTech Campus
+# Matrice des flux réseau — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Cette matrice définit les communications autorisées entre les différentes zon
 
 
 
-\## 2. Zones réseau
+## 2. Zones réseau
 
 
 
@@ -26,7 +26,7 @@ Cette matrice définit les communications autorisées entre les différentes zon
 
 
 
-\## 3. Matrice des flux autorisés
+## 3. Matrice des flux autorisés
 
 
 
@@ -60,7 +60,7 @@ Cette matrice définit les communications autorisées entre les différentes zon
 
 
 
-\## 4. Communications internes
+## 4. Communications internes
 
 
 
@@ -68,15 +68,15 @@ Les communications entre les services doivent être limitées aux besoins de fon
 
 
 
-\- Le reverse proxy doit communiquer avec les applications Web hébergées en interne.
+- Le reverse proxy doit communiquer avec les applications Web hébergées en interne.
 
-\- Les applications peuvent communiquer avec leur base de données selon les besoins.
+- Les applications peuvent communiquer avec leur base de données selon les besoins.
 
-\- Les communications entre conteneurs doivent utiliser des réseaux Docker isolés.
+- Les communications entre conteneurs doivent utiliser des réseaux Docker isolés.
 
-\- La base de données ne doit pas être directement accessible depuis Internet.
+- La base de données ne doit pas être directement accessible depuis Internet.
 
-\- Prometheus doit pouvoir collecter les métriques des machines supervisées.
+- Prometheus doit pouvoir collecter les métriques des machines supervisées.
 
 
 
@@ -84,7 +84,7 @@ Les ports internes des applications et de la base de données seront précisés 
 
 
 
-\## 5. Flux interdits par défaut
+## 5. Flux interdits par défaut
 
 
 
@@ -92,21 +92,21 @@ Les communications suivantes sont refusées, sauf autorisation explicite justifi
 
 
 
-\- Internet vers le LAN.
+- Internet vers le LAN.
 
-\- Internet vers le réseau de gestion.
+- Internet vers le réseau de gestion.
 
-\- Internet vers les services LDAP, Samba et CUPS.
+- Internet vers les services LDAP, Samba et CUPS.
 
-\- DMZ vers les ressources internes sans besoin fonctionnel.
+- DMZ vers les ressources internes sans besoin fonctionnel.
 
-\- LAN vers le réseau de gestion sans autorisation.
+- LAN vers le réseau de gestion sans autorisation.
 
-\- Accès SSH provenant de réseaux autres que le réseau de gestion.
+- Accès SSH provenant de réseaux autres que le réseau de gestion.
 
 
 
-\## 6. Politique générale du pare-feu
+## 6. Politique générale du pare-feu
 
 
 
@@ -114,19 +114,19 @@ La politique repose sur les règles suivantes :
 
 
 
-\- Refuser les connexions entrantes par défaut.
+- Refuser les connexions entrantes par défaut.
 
-\- Autoriser les connexions sortantes nécessaires.
+- Autoriser les connexions sortantes nécessaires.
 
-\- Refuser les communications transférées par défaut.
+- Refuser les communications transférées par défaut.
 
-\- Autoriser uniquement les flux documentés dans cette matrice.
+- Autoriser uniquement les flux documentés dans cette matrice.
 
-\- Limiter les accès selon l'adresse source, la destination, le port et le protocole.
+- Limiter les accès selon l'adresse source, la destination, le port et le protocole.
 
 
 
-\## 7. Remarques et validation
+## 7. Remarques et validation
 
 
 

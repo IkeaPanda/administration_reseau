@@ -1,8 +1,8 @@
-\# Configuration DNS BIND9 — EduTech Campus
+# Configuration DNS BIND9 — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -14,7 +14,7 @@ Le serveur DNS assure la résolution des noms internes du domaine `edutech.local
 
 
 
-\## 2. Paramètres réseau
+## 2. Paramètres réseau
 
 
 
@@ -34,7 +34,7 @@ Le serveur DNS assure la résolution des noms internes du domaine `edutech.local
 
 
 
-\## 3. Rôle du serveur DNS
+## 3. Rôle du serveur DNS
 
 
 
@@ -42,19 +42,19 @@ Le serveur DNS doit :
 
 
 
-\- Héberger la zone DNS interne `edutech.local`.
+- Héberger la zone DNS interne `edutech.local`.
 
-\- Effectuer la résolution des noms des serveurs et services internes.
+- Effectuer la résolution des noms des serveurs et services internes.
 
-\- Répondre aux requêtes provenant des réseaux autorisés.
+- Répondre aux requêtes provenant des réseaux autorisés.
 
-\- Permettre la résolution directe des noms vers les adresses IPv4.
+- Permettre la résolution directe des noms vers les adresses IPv4.
 
-\- Permettre la résolution inverse des adresses IPv4 vers les noms.
+- Permettre la résolution inverse des adresses IPv4 vers les noms.
 
 
 
-\## 4. Enregistrements DNS prévus
+## 4. Enregistrements DNS prévus
 
 
 
@@ -101,7 +101,7 @@ Les enregistrements PTR seront définis lors de la configuration de BIND9.
 
 
 
-\## 7. Vérification
+## 7. Vérification
 
 
 

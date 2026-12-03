@@ -1,8 +1,8 @@
-\# Topologie réseau — EduTech Campus
+# Topologie réseau — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document décrit l'organisation logique du réseau EduTech Campus. L'infrastr
 
 
 
-\## 2. Vue d'ensemble
+## 2. Vue d'ensemble
 
 
 
@@ -18,11 +18,11 @@ L'infrastructure comprend les zones suivantes :
 
 
 
-\- \*\*DMZ (192.168.10.0/24)\*\* : héberge les services destinés à être accessibles depuis l'extérieur, notamment le reverse proxy.
+- **DMZ (192.168.10.0/24)** : héberge les services destinés à être accessibles depuis l'extérieur, notamment le reverse proxy.
 
-\- \*\*LAN (192.168.20.0/24)\*\* : regroupe les ressources internes et les services destinés aux utilisateurs.
+- **LAN (192.168.20.0/24)** : regroupe les ressources internes et les services destinés aux utilisateurs.
 
-\- \*\*Réseau de gestion (192.168.56.0/24)\*\* : réservé à l'administration de l'infrastructure.
+- **Réseau de gestion (192.168.56.0/24)** : réservé à l'administration de l'infrastructure.
 
 
 
@@ -30,7 +30,7 @@ La machine Ubuntu assure le rôle de point central de cette architecture avec se
 
 
 
-\## 3. Interfaces réseau
+## 3. Interfaces réseau
 
 
 
@@ -48,7 +48,7 @@ La machine Ubuntu assure le rôle de point central de cette architecture avec se
 
 
 
-\## 4. Organisation des services
+## 4. Organisation des services
 
 
 
@@ -68,7 +68,7 @@ Les services pourront communiquer uniquement lorsque les règles du pare-feu aut
 
 
 
-\## 5. Communications entre les zones
+## 5. Communications entre les zones
 
 
 
@@ -76,37 +76,37 @@ Les communications sont contrôlées selon le principe du moindre privilège.
 
 
 
-\- \*\*Internet vers DMZ :\*\* accès aux services Web publics sur les ports HTTP (80) et HTTPS (443).
+- **Internet vers DMZ :** accès aux services Web publics sur les ports HTTP (80) et HTTPS (443).
 
-\- \*\*Réseau de gestion vers le serveur :\*\* accès SSH autorisé pour l'administration.
+- **Réseau de gestion vers le serveur :** accès SSH autorisé pour l'administration.
 
-\- \*\*LAN vers les services internes :\*\* accès aux services DNS, DHCP, LDAP, Samba et CUPS selon les ports autorisés.
+- **LAN vers les services internes :** accès aux services DNS, DHCP, LDAP, Samba et CUPS selon les ports autorisés.
 
-\- \*\*DMZ vers LAN :\*\* communications limitées aux besoins précis des applications.
+- **DMZ vers LAN :** communications limitées aux besoins précis des applications.
 
-\- \*\*LAN vers Gestion :\*\* aucun accès général n'est autorisé par défaut.
-
-
-
-\## 6. Principes de sécurité
+- **LAN vers Gestion :** aucun accès général n'est autorisé par défaut.
 
 
 
-\- Séparation logique des zones réseau.
-
-\- Refus des connexions entrantes par défaut.
-
-\- Autorisation explicite des communications nécessaires.
-
-\- Administration à partir du réseau de gestion.
-
-\- Limitation des communications entre les services publics et les ressources internes.
-
-\- Journalisation et surveillance des événements réseau.
+## 6. Principes de sécurité
 
 
 
-\## 7. État de l'architecture
+- Séparation logique des zones réseau.
+
+- Refus des connexions entrantes par défaut.
+
+- Autorisation explicite des communications nécessaires.
+
+- Administration à partir du réseau de gestion.
+
+- Limitation des communications entre les services publics et les ressources internes.
+
+- Journalisation et surveillance des événements réseau.
+
+
+
+## 7. État de l'architecture
 
 
 

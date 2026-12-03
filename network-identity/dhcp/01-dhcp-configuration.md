@@ -1,8 +1,8 @@
-\# Configuration DHCP — EduTech Campus
+# Configuration DHCP — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente la configuration prévue du service DHCP pour attribuer au
 
 
 
-\## 2. Paramètres réseau
+## 2. Paramètres réseau
 
 
 
@@ -34,7 +34,7 @@ Ce document présente la configuration prévue du service DHCP pour attribuer au
 
 
 
-\## 3. Plage d'adresses
+## 3. Plage d'adresses
 
 
 
@@ -60,7 +60,7 @@ Les adresses des serveurs et équipements réseau seront exclues de la plage dyn
 
 
 
-\## 4. Réservations DHCP
+## 4. Réservations DHCP
 
 
 
@@ -88,21 +88,21 @@ Les réservations seront complétées lorsque les équipements seront identifié
 
 
 
-\## 5. Sécurité et accès
+## 5. Sécurité et accès
 
 
 
-\- Limiter le service DHCP au réseau LAN.
+- Limiter le service DHCP au réseau LAN.
 
-\- Écouter uniquement sur l'interface enp0s8.
+- Écouter uniquement sur l'interface enp0s8.
 
-\- Éviter les conflits entre les adresses statiques et dynamiques.
+- Éviter les conflits entre les adresses statiques et dynamiques.
 
-\- Ne pas distribuer de baux aux réseaux DMZ et Gestion sans besoin particulier.
+- Ne pas distribuer de baux aux réseaux DMZ et Gestion sans besoin particulier.
 
 
 
-\## 6. Vérification
+## 6. Vérification
 
 
 

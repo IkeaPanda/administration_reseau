@@ -1,8 +1,8 @@
-\# Architecture OpenLDAP — EduTech Campus
+# Architecture OpenLDAP — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente l'architecture prévue de l'annuaire OpenLDAP pour central
 
 
 
-\## 2. Paramètres de l'annuaire
+## 2. Paramètres de l'annuaire
 
 
 
@@ -34,7 +34,7 @@ Ce document présente l'architecture prévue de l'annuaire OpenLDAP pour central
 
 
 
-\## 3. Organisation de l'annuaire
+## 3. Organisation de l'annuaire
 
 
 
@@ -72,7 +72,7 @@ dc=edutech,dc=local
 
 
 
-\## 4. Gestion des utilisateurs et des groupes
+## 4. Gestion des utilisateurs et des groupes
 
 
 
@@ -88,23 +88,23 @@ Les comptes et groupes seront organisés selon les besoins de l'établissement.
 
 
 
-\## 5. Sécurité
+## 5. Sécurité
 
 
 
-\- Privilégier les connexions chiffrées avec LDAPS ou StartTLS.
+- Privilégier les connexions chiffrées avec LDAPS ou StartTLS.
 
-\- Limiter les accès à l'annuaire aux réseaux autorisés.
+- Limiter les accès à l'annuaire aux réseaux autorisés.
 
-\- Protéger le compte administrateur LDAP.
+- Protéger le compte administrateur LDAP.
 
-\- Appliquer des permissions adaptées aux utilisateurs et aux groupes.
+- Appliquer des permissions adaptées aux utilisateurs et aux groupes.
 
-\- Ne jamais enregistrer de mots de passe réels dans le dépôt Git.
+- Ne jamais enregistrer de mots de passe réels dans le dépôt Git.
 
 
 
-\## 6. Intégration avec les services
+## 6. Intégration avec les services
 
 
 
@@ -112,15 +112,15 @@ OpenLDAP servira de source centralisée d'identités pour les services suivants 
 
 
 
-\- PAM et SSSD pour l'authentification des utilisateurs Linux.
+- PAM et SSSD pour l'authentification des utilisateurs Linux.
 
-\- Samba pour la gestion des accès aux partages réseau.
+- Samba pour la gestion des accès aux partages réseau.
 
-\- Les autres services internes nécessitant une gestion centralisée des comptes.
+- Les autres services internes nécessitant une gestion centralisée des comptes.
 
 
 
-\## 7. Vérification
+## 7. Vérification
 
 
 

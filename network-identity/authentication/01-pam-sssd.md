@@ -1,8 +1,8 @@
-\# Authentification PAM et SSSD — EduTech Campus
+# Authentification PAM et SSSD — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente l'intégration prévue de PAM et SSSD avec OpenLDAP afin d
 
 
 
-\## 2. Rôle des composants
+## 2. Rôle des composants
 
 
 
@@ -28,7 +28,7 @@ Ce document présente l'intégration prévue de PAM et SSSD avec OpenLDAP afin d
 
 
 
-\## 3. Paramètres de connexion
+## 3. Paramètres de connexion
 
 
 
@@ -50,7 +50,7 @@ Ce document présente l'intégration prévue de PAM et SSSD avec OpenLDAP afin d
 
 
 
-\## 4. Fonctionnement
+## 4. Fonctionnement
 
 
 
@@ -70,7 +70,7 @@ Lorsqu'un utilisateur tente de se connecter à un serveur Linux :
 
 
 
-\## 5. Configuration prévue
+## 5. Configuration prévue
 
 
 
@@ -78,13 +78,13 @@ Les composants nécessaires seront installés sur les machines Linux concernées
 
 
 
-\- SSSD pour l'intégration LDAP.
+- SSSD pour l'intégration LDAP.
 
-\- Les outils LDAP pour tester les communications.
+- Les outils LDAP pour tester les communications.
 
-\- Les modules PAM nécessaires à l'authentification.
+- Les modules PAM nécessaires à l'authentification.
 
-\- Les composants NSS pour la résolution des utilisateurs et groupes.
+- Les composants NSS pour la résolution des utilisateurs et groupes.
 
 
 
@@ -92,23 +92,23 @@ La configuration devra préciser le serveur LDAP, la base DN, les mécanismes d'
 
 
 
-\## 6. Sécurité
+## 6. Sécurité
 
 
 
-\- Utiliser LDAPS ou StartTLS pour chiffrer les communications.
+- Utiliser LDAPS ou StartTLS pour chiffrer les communications.
 
-\- Ne pas enregistrer de mot de passe réel dans les fichiers du dépôt Git.
+- Ne pas enregistrer de mot de passe réel dans les fichiers du dépôt Git.
 
-\- Limiter les accès à l'annuaire aux machines autorisées.
+- Limiter les accès à l'annuaire aux machines autorisées.
 
-\- Appliquer le principe du moindre privilège.
+- Appliquer le principe du moindre privilège.
 
-\- Conserver une méthode d'administration locale de secours afin d'éviter de perdre l'accès au serveur en cas d'indisponibilité LDAP.
+- Conserver une méthode d'administration locale de secours afin d'éviter de perdre l'accès au serveur en cas d'indisponibilité LDAP.
 
 
 
-\## 7. Vérification
+## 7. Vérification
 
 
 

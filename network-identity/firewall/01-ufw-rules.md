@@ -1,8 +1,8 @@
-\# Configuration du pare-feu UFW — EduTech Campus
+# Configuration du pare-feu UFW — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente la politique de filtrage réseau de l'infrastructure EduTe
 
 
 
-\## 2. Politique générale
+## 2. Politique générale
 
 
 
@@ -34,7 +34,7 @@ Seuls les flux explicitement autorisés peuvent accéder aux services.
 
 
 
-\## 3. Règles UFW prévues
+## 3. Règles UFW prévues
 
 
 
@@ -66,29 +66,29 @@ Seuls les flux explicitement autorisés peuvent accéder aux services.
 
 
 
-\## 4. Justification des règles
+## 4. Justification des règles
 
 
 
-\- \*\*SSH (22)\*\* : administration depuis le réseau de gestion uniquement.
+- **SSH (22)** : administration depuis le réseau de gestion uniquement.
 
-\- \*\*DNS (53)\*\* : résolution des noms sur les réseaux concernés.
+- **DNS (53)** : résolution des noms sur les réseaux concernés.
 
-\- \*\*DHCP (67/UDP)\*\* : attribution dynamique des adresses IP aux clients LAN.
+- **DHCP (67/UDP)** : attribution dynamique des adresses IP aux clients LAN.
 
-\- \*\*LDAP sécurisé (636)\*\* : authentification centralisée des utilisateurs.
+- **LDAP sécurisé (636)** : authentification centralisée des utilisateurs.
 
-\- \*\*Samba (445)\*\* : partage sécurisé des fichiers.
+- **Samba (445)** : partage sécurisé des fichiers.
 
-\- \*\*CUPS (631)\*\* : accès au service d'impression réseau.
+- **CUPS (631)** : accès au service d'impression réseau.
 
-\- \*\*HTTP/HTTPS (80/443)\*\* : accès public au reverse proxy de la DMZ.
+- **HTTP/HTTPS (80/443)** : accès public au reverse proxy de la DMZ.
 
-\- \*\*Grafana (3000) et Prometheus (9090)\*\* : supervision accessible depuis le réseau de gestion.
+- **Grafana (3000) et Prometheus (9090)** : supervision accessible depuis le réseau de gestion.
 
 
 
-\## 5. État et validation
+## 5. État et validation
 
 
 
@@ -108,17 +108,17 @@ sudo ufw status verbose
 
 
 
-\## 6. Principes de sécurité
+## 6. Principes de sécurité
 
 
 
-\- Refuser les connexions entrantes par défaut.
+- Refuser les connexions entrantes par défaut.
 
-\- Limiter les accès selon l'interface et le sous-réseau source.
+- Limiter les accès selon l'interface et le sous-réseau source.
 
-\- Ne pas exposer directement les services internes à Internet.
+- Ne pas exposer directement les services internes à Internet.
 
-\- Réserver l'administration au réseau de gestion.
+- Réserver l'administration au réseau de gestion.
 
-\- Vérifier régulièrement les règles et les journaux du pare-feu.
+- Vérifier régulièrement les règles et les journaux du pare-feu.
 

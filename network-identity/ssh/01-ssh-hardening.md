@@ -1,8 +1,8 @@
-\# Durcissement SSH — EduTech Campus
+# Durcissement SSH — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente les mesures de sécurisation du service SSH afin de limite
 
 
 
-\## 2. Accès réseau
+## 2. Accès réseau
 
 
 
@@ -32,7 +32,7 @@ L'administration SSH est réservée au réseau de gestion.
 
 
 
-\## 3. Authentification par clé
+## 3. Authentification par clé
 
 
 
@@ -44,7 +44,7 @@ Les clés privées doivent rester sur les postes des administrateurs et ne doive
 
 
 
-\## 4. Paramètres de sécurité
+## 4. Paramètres de sécurité
 
 
 
@@ -66,7 +66,7 @@ Les paramètres suivants doivent être configurés dans SSH :
 
 
 
-\## 5. Protection contre les tentatives répétées
+## 5. Protection contre les tentatives répétées
 
 
 
@@ -78,7 +78,7 @@ La prison `sshd` doit être activée.
 
 
 
-\## 6. Vérification
+## 6. Vérification
 
 
 
@@ -98,7 +98,7 @@ sudo fail2ban-client status sshd
 ```
 
 
-\## 7. État de l'implantation
+## 7. État de l'implantation
 
 
 Le service SSH est configuré avec une authentification par clé publique.

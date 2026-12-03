@@ -1,8 +1,8 @@
-\# Configuration CUPS — EduTech Campus
+# Configuration CUPS — EduTech Campus
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -10,7 +10,7 @@ Ce document présente la configuration prévue du serveur CUPS afin de fournir u
 
 
 
-\## 2. Paramètres réseau
+## 2. Paramètres réseau
 
 
 
@@ -32,7 +32,7 @@ Ce document présente la configuration prévue du serveur CUPS afin de fournir u
 
 
 
-\## 3. Rôle du serveur
+## 3. Rôle du serveur
 
 
 
@@ -40,7 +40,7 @@ CUPS gère les imprimantes et les files d'attente d'impression. Il permet aux ut
 
 
 
-\## 4. Organisation et accès
+## 4. Organisation et accès
 
 
 
@@ -60,23 +60,23 @@ Les imprimantes seront partagées selon les besoins des utilisateurs et les grou
 
 
 
-\## 5. Sécurité
+## 5. Sécurité
 
 
 
-\- Limiter l'accès à CUPS au réseau LAN.
+- Limiter l'accès à CUPS au réseau LAN.
 
-\- Autoriser l'administration uniquement aux comptes autorisés.
+- Autoriser l'administration uniquement aux comptes autorisés.
 
-\- Ne pas exposer l'interface d'administration à Internet.
+- Ne pas exposer l'interface d'administration à Internet.
 
-\- Restreindre les imprimantes et files d'attente selon les groupes et les besoins.
+- Restreindre les imprimantes et files d'attente selon les groupes et les besoins.
 
-\- Utiliser IPP et sécuriser les communications lorsque possible.
+- Utiliser IPP et sécuriser les communications lorsque possible.
 
 
 
-\## 6. Intégration avec Samba et LDAP
+## 6. Intégration avec Samba et LDAP
 
 
 
@@ -88,7 +88,7 @@ Samba peut également faciliter le partage ou la découverte des imprimantes si 
 
 
 
-\## 7. Vérification
+## 7. Vérification
 
 
 
@@ -123,17 +123,17 @@ Les éléments suivants restent à réaliser :
 
 
 
-\## 9. Bonnes pratiques
+## 9. Bonnes pratiques
 
 
 
-\- Limiter les accès aux utilisateurs autorisés.
+- Limiter les accès aux utilisateurs autorisés.
 
-\- Vérifier l'état des files d'attente.
+- Vérifier l'état des files d'attente.
 
-\- Surveiller les journaux du service.
+- Surveiller les journaux du service.
 
-\- Documenter les imprimantes et leurs groupes d'accès.
+- Documenter les imprimantes et leurs groupes d'accès.
 
-\- Tester l'impression depuis un poste client du LAN.
+- Tester l'impression depuis un poste client du LAN.
 
