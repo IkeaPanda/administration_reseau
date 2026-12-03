@@ -76,7 +76,7 @@ Chaque réservation associera une adresse MAC à une adresse IPv4.
 
 |---|---|---|
 
-| Serveur DNS | 192.168.20.1 | Non applicable |
+| Serveur DNS | 192.168.20.1 | Non applicable (adresse statique) |
 
 | Serveur LDAP | À déterminer | À déterminer |
 
@@ -118,3 +118,19 @@ sudo systemctl status isc-dhcp-server
 
 sudo journalctl -u isc-dhcp-server
 
+sudo cat /var/lib/dhcp/dhcpd.leases
+```
+
+
+
+## 7. État de l'implantation
+
+Le service DHCP n'est pas encore installé ni configuré.
+
+Les éléments suivants restent à réaliser :
+
+- Installer et configurer ISC DHCP Server.
+- Définir la plage d'adresses dynamiques.
+- Configurer les réservations nécessaires.
+- Limiter le service à l'interface enp0s8.
+- Vérifier l'attribution des baux aux clients du LAN.

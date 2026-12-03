@@ -78,21 +78,30 @@ Ces enregistrements représentent une première proposition. Ils pourront être 
 
 
 
-\## 5. Sécurité et accès
+## 5. Résolution DNS inverse
+
+La résolution inverse permet de retrouver le nom associé à une adresse IPv4.
+
+Pour le réseau LAN `192.168.20.0/24`, la zone inverse prévue est :
+
+`20.168.192.in-addr.arpa`
+
+Les enregistrements PTR seront définis lors de la configuration de BIND9.
 
 
 
-\- Autoriser les requêtes DNS uniquement depuis les réseaux nécessaires.
+## 6. Sécurité et accès
 
-\- Limiter les transferts de zone aux serveurs autorisés.
+- Autoriser les requêtes DNS uniquement depuis les réseaux nécessaires :
+  - LAN : 192.168.20.0/24
+  - DMZ : 192.168.10.0/24
+- Limiter les transferts de zone aux serveurs autorisés.
+- Autoriser les requêtes DNS TCP et UDP sur le port 53.
+- Ne pas exposer inutilement les informations de la zone interne à Internet.
 
-\- Autoriser les requêtes DNS TCP et UDP sur le port 53.
-
-\- Ne pas exposer inutilement les informations de la zone interne à Internet.
 
 
-
-\## 6. Vérification
+\## 7. Vérification
 
 
 
@@ -109,4 +118,14 @@ sudo systemctl status bind9
 dig @192.168.20.1 edutech.local
 
 dig @192.168.20.1 dns.edutech.local
+```
 
+
+
+## 8. État de l'implantation
+
+Le service BIND9 reste à installer et à configurer.
+
+La zone directe, la zone inverse et les enregistrements DNS devront être créés et validés pendant l'implantation.
+
+Les tests seront effectués depuis les réseaux autorisés afin de confirmer la résolution directe et inverse.
