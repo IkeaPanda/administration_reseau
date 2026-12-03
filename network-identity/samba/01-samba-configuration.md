@@ -36,6 +36,8 @@ Ce document présente la configuration prévue du serveur Samba afin de fournir 
 
 Les partages seront organisés selon les catégories d'utilisateurs de l'établissement.
 
+Les partages Personnel, Enseignants et Étudiants seront accessibles uniquement aux groupes correspondants.
+
 
 
 | Partage | Utilisateurs autorisés | Description |
@@ -115,4 +117,19 @@ sudo testparm
 sudo systemctl status smbd
 
 smbclient -L localhost -U utilisateur
+```
 
+
+
+## 8. État de l'implantation
+
+Le serveur Samba n'est pas encore installé ni configuré.
+
+Les éléments suivants restent à réaliser :
+
+- Installer et configurer Samba.
+- Créer les répertoires de partage.
+- Configurer les groupes et les permissions POSIX.
+- Intégrer Samba avec OpenLDAP.
+- Configurer les quotas de stockage.
+- Vérifier les accès avec différents comptes utilisateurs.
