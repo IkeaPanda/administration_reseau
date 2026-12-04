@@ -1,1 +1,8 @@
+# Variables d'environnement
 .env
+
+# Clés privées et certificats contenant des clés privées
+*.key
+*.key.pem
+*.p12
+*.pfx
