@@ -1,0 +1,28 @@
+# Paramètres OpenSSL - Certificat LDAP EduTech Campus
+
+[ req ]
+default_bits = 3072
+prompt = no
+default_md = sha256
+distinguished_name = dn
+req_extensions = req_ext
+
+[ dn ]
+C = CA
+ST = Quebec
+O = EduTech Campus
+OU = Infrastructure
+CN = ldap.edutech.local
+
+[ req_ext ]
+subjectAltName = @alt_names
+
+[ server_ext ]
+basicConstraints = CA:FALSE
+keyUsage = digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[ alt_names ]
+DNS.1 = ldap.edutech.local
+IP.1 = 192.168.20.1
