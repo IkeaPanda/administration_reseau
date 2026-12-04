@@ -10,11 +10,11 @@ Auth-Initial:
 
 Account-Type: Additional
 Account:
-    required pam_sss.so
+    [default=bad success=ok user_unknown=ignore] pam_sss.so
 
-Password-Type: Optional
+Password-Type: Primary
 Password:
-    sufficient pam_sss.so use_authtok
+    [success=end default=ignore] pam_sss.so use_authtok
 
 Session-Type: Additional
 Session:
