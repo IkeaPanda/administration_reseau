@@ -4,10 +4,10 @@ dn: cn=config
 changetype: modify
 
 replace: olcTLSCACertificateFile
-olcTLSCACertificateFile: /etc/ldap/tls/edutech-ca.crt
+olcTLSCACertificateFile: /etc/ldap/tls/ca.crt
 -
 replace: olcTLSCertificateFile
-olcTLSCertificateFile: /etc/ldap/tls/ldap.edutech.local.crt
+olcTLSCertificateFile: /etc/ldap/tls/ldap-server.crt
 -
 replace: olcTLSCertificateKeyFile
-olcTLSCertificateKeyFile: /etc/ldap/tls/ldap.edutech.local.key
+olcTLSCertificateKeyFile: /etc/ldap/tls/ldap-server.key
