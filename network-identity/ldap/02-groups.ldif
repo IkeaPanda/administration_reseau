@@ -1,0 +1,25 @@
+# Groupes LDAP - EduTech Campus
+
+dn: cn=Administrateurs,ou=Groupes,dc=edutech,dc=local
+objectClass: top
+objectClass: posixGroup
+cn: Administrateurs
+gidNumber: 5000
+
+dn: cn=Personnel,ou=Groupes,dc=edutech,dc=local
+objectClass: top
+objectClass: posixGroup
+cn: Personnel
+gidNumber: 5001
+
+dn: cn=Enseignants,ou=Groupes,dc=edutech,dc=local
+objectClass: top
+objectClass: posixGroup
+cn: Enseignants
+gidNumber: 5002
+
+dn: cn=Etudiants,ou=Groupes,dc=edutech,dc=local
+objectClass: top
+objectClass: posixGroup
+cn: Etudiants
+gidNumber: 5003
