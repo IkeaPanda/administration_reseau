@@ -1,0 +1,21 @@
+;
+; Zone DNS directe - edutech.local
+;
+
+$TTL 86400
+@       IN      SOA     dns.edutech.local. admin.edutech.local. (
+                        2026120301 ; Serial
+                        3600       ; Refresh
+                        1800       ; Retry
+                        604800     ; Expire
+                        86400 )    ; Minimum
+
+; Serveur DNS
+@               IN      NS      dns.edutech.local.
+
+; Enregistrements A
+dns             IN      A       192.168.20.1
+ldap            IN      A       192.168.20.1
+fichiers        IN      A       192.168.20.1
+impression      IN      A       192.168.20.1
+proxy           IN      A       192.168.10.1

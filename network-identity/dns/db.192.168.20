@@ -1,0 +1,17 @@
+;
+; Zone DNS inverse - 192.168.20.0/24
+;
+
+$TTL 86400
+@       IN      SOA     dns.edutech.local. admin.edutech.local. (
+                        2026120301 ; Serial
+                        3600       ; Refresh
+                        1800       ; Retry
+                        604800     ; Expire
+                        86400 )    ; Minimum
+
+; Serveur DNS
+@       IN      NS      dns.edutech.local.
+
+; Enregistrement PTR
+1       IN      PTR     dns.edutech.local.

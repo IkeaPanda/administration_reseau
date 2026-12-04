@@ -1,0 +1,13 @@
+//
+// Configuration des zones DNS EduTech Campus
+//
+
+zone "edutech.local" {
+    type master;
+    file "/etc/bind/db.edutech.local";
+};
+
+zone "20.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.20";
+};
