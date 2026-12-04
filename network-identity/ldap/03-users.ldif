@@ -1,0 +1,37 @@
+# Comptes utilisateurs de test - EduTech Campus
+
+dn: uid=admin01,ou=Personnel,dc=edutech,dc=local
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: admin01
+cn: Administrateur EduTech
+sn: EduTech
+uidNumber: 10000
+gidNumber: 5000
+homeDirectory: /home/admin01
+loginShell: /bin/bash
+
+dn: uid=enseignant01,ou=Enseignants,dc=edutech,dc=local
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: enseignant01
+cn: Enseignant EduTech
+sn: EduTech
+uidNumber: 10001
+gidNumber: 5002
+homeDirectory: /home/enseignant01
+loginShell: /bin/bash
+
+dn: uid=etudiant01,ou=Etudiants,dc=edutech,dc=local
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: etudiant01
+cn: Etudiant EduTech
+sn: EduTech
+uidNumber: 10002
+gidNumber: 5003
+homeDirectory: /home/etudiant01
+loginShell: /bin/bash
