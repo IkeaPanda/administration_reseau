@@ -1,0 +1,13 @@
+# Configuration TLS OpenLDAP - EduTech Campus
+
+dn: cn=config
+changetype: modify
+
+replace: olcTLSCACertificateFile
+olcTLSCACertificateFile: /etc/ldap/tls/edutech-ca.crt
+-
+replace: olcTLSCertificateFile
+olcTLSCertificateFile: /etc/ldap/tls/ldap.edutech.local.crt
+-
+replace: olcTLSCertificateKeyFile
+olcTLSCertificateKeyFile: /etc/ldap/tls/ldap.edutech.local.key
