@@ -3,6 +3,8 @@ services:
     image: nginx
     ports:
       - "80:80"
+#      - "9090:9090"
+#      - "3000:3000"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ../nginx/index.html:/var/www/edutech/index.html:ro
@@ -37,6 +39,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
+      - reseau-frontend
       - reseau-backend
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin_app"]
@@ -57,6 +60,7 @@ services:
       - ./prometheus:/etc/prometheus
       - prom_data:/prometheus
     networks:
+      - reseau-frontend
       - reseau-backend
 
   grafana:
