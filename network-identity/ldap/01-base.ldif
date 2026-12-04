@@ -1,0 +1,28 @@
+# Structure de base OpenLDAP - EduTech Campus
+
+dn: dc=edutech,dc=local
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: EduTech Campus
+dc: edutech
+
+dn: ou=Personnel,dc=edutech,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Personnel
+
+dn: ou=Enseignants,dc=edutech,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Enseignants
+
+dn: ou=Etudiants,dc=edutech,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Etudiants
+
+dn: ou=Groupes,dc=edutech,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Groupes
