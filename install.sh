@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # Script d'installation pour les services edutech.local
+# Jasmin Lauzon
 
 if [ "$(whoami)" == "root" ] || [ "$1" == "-i" ]; then
 	:
@@ -46,31 +47,45 @@ WARNINGS=()
 # Copie des fichiers
 
 # Authentification
-checkfor("sssd" "SSSD")
-safecp /network-identity/authentication/sssd.conf /etc/sssd/sssd.conf
-safecp /network-identity/authentication/common-session /etc/pam.d/common-session
+checkfor "sssd" "SSSD"
+safecp "./network-identity/authentication/sssd.conf" "/etc/sssd/sssd.conf"
+safecp "./network-identity/authentication/common-session" "/etc/pam.d/common-session"
+safecp "./network-identity/authentication/nsswitch.conf" "/etc/nsswitch.conf"
+safecp "./network-identity/authentication/sssd-pam" "/usr/share/pam-configs/sssd"
+safecp "./network-identity/authentication/common-session" "/etc/pam.d/common-session"
 
 # CUPS
-checkfor("cupsd" "CUPDS")
+checkfor "cupsd" "CUPDS"
+safecp "./network-identity/cups/cupsd.conf" "/etc/cups/cupsd.conf"
 
 # DHCP
-checkfor("dhcpd" "DHCPD")
+checkfor "dhcpd" "DHCPD"
+safecp "./network-identity/dhcp/dhcpd.conf" "/etc/dhcp/dhcpd.conf"
+safecp "./network-identity/dhcp/isc-dhcp-server" "/etc/dhcp/isc-dhcp-server"
 
 # DNS
-checkfor("named" "Bind9")
+checkfor "named" "Bind9"
+safecp "./network-identity/dns/named.conf.local" "/etc/bind/named.conf.local"
+safecp "./network-identity/dns/db.edutech.local" "/etc/bind/db.edutech.local"
+safecp "./network-identity/dns/db.192.168.20" "/etc/bind/db.192.168.20"
 
 # Firewall
-checkfor("ufw" "UFW")
+checkfor "ufw" "UFW"
 
 # LDAP
-checkfor("slapd" "LDAP")
+checkfor "slapd" "LDAP"
+safecp "./network-identity/ldap/openssl-ldap.cnf" "/etc/ldap/tls/openssl-ldap.cnf"
 
 # Network
+safecp "./network-identity/network/01-netcfg.yaml" "/etc/netplan/01-netcfg.yaml"
 
 # Samba
-checkfor("testparm" "Samba")
+checkfor "testparm" "Samba"
+safecp "./network-identity/samba/smb.conf" "/etc/samba/smb.conf"
 
-# SSH
+# Scripts
+safecp "./scripts/network/check-network.sh" "/usr/local/sbin/check-network.sh"
+safecp "./scripts/identity/check-identity.sh" "/usr/local/sbin/check-identity.sh"
 
 # Automatisation
 CRON_JOB="0 2 * * * $(pwd)/backup.sh >> /etc/edutech/backup.log"

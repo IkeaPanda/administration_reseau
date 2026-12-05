@@ -11,8 +11,8 @@ safecp() {
 }
 
 # Volumes Docker
-safecp /var/lib/docker/volumes/docker_prom_data/ /tmp/edutech/docker_volumes/docker_prom_data/
-safecp /var/lib/docker/volumes/docker_pgdata/ /tmp/edutech/docker_volumes/docker_pgdata/
+safecp "/var/lib/docker/volumes/docker_prom_data/" "/tmp/edutech/docker_volumes/docker_prom_data/"
+safecp "/var/lib/docker/volumes/docker_pgdata/" "/tmp/edutech/docker_volumes/docker_pgdata/"
 
 FILENAME="edutech_$(date +%Y%m%d).tar.xz"
 # Compressage et archivage final
