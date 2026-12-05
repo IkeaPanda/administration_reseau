@@ -6,7 +6,7 @@ automatique et backups des logs et des données à chaque jour.
 
 ## Installation rapide
 
-```
+```bash
 git clone https://github.com/IkeaPanda/administration_reseau.git
 sudo ./install.sh
 docker compose -f docker/compose.yaml up -d
