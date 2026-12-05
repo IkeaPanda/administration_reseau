@@ -2,6 +2,13 @@
 
 # Script d'installation pour les services edutech.local
 
+if [ "$(whoami)" == "root" ] || [ "$1" == "-i" ]; then
+	:
+else
+	echo "Ce script nécessite d'être executé avec sudo ($(basename $0) -i pour ignorer)."
+	exit 1
+fi
+
 safecp() {
 	mkdir -p "$2"
 	cp -r "$1" "$2"
@@ -68,4 +75,11 @@ checkfor("testparm" "Samba")
 # Automatisation
 CRON_JOB="0 2 * * * $(pwd)/backup.sh >> /etc/edutech/backup.log"
 # Ne pas ajouter un cronjob dupliqué
-(crontab -l 2>/dev/null | grep -Fq "$CRON_JOB") || (crontab -l 2>/dev/null; echo "$CRON_JOB") | crontab -
+(sudo crontab -l 2>/dev/null | grep -Fq "$CRON_JOB") || (sudo crontab -l 2>/dev/null; echo "$CRON_JOB") | sudo crontab -
+
+# Ajout des répertoires
+mkdir -p /etc/edutech
+mkdir -p /var/edutech
+
+# Impression des avertissements
+printf '%s\n' "${$WARNINGS[@]}"
