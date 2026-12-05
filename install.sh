@@ -87,6 +87,10 @@ safecp "./network-identity/samba/smb.conf" "/etc/samba/smb.conf"
 safecp "./scripts/network/check-network.sh" "/usr/local/sbin/check-network.sh"
 safecp "./scripts/identity/check-identity.sh" "/usr/local/sbin/check-identity.sh"
 
+# Configuration OpenLDAP
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+bash "$SCRIPT_DIR/network-identity/ldap/install-ldap.sh"
+
 # Automatisation
 CRON_JOB="0 2 * * * $(pwd)/backup.sh >> /etc/edutech/backup.log"
 # Ne pas ajouter un cronjob dupliqué
