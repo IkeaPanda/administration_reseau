@@ -5,7 +5,7 @@
 if [ "$(whoami)" == "root" ] || [ "$1" == "-i" ]; then
 	:
 else
-	echo "Ce script nécessite d'être executé avec sudo ($(basename $0) -i pour ignorer)."
+	echo "Ce script nécessite d'être executé par root ($(basename $0) -i pour ignorer)."
 	exit 1
 fi
 
@@ -75,7 +75,7 @@ checkfor("testparm" "Samba")
 # Automatisation
 CRON_JOB="0 2 * * * $(pwd)/backup.sh >> /etc/edutech/backup.log"
 # Ne pas ajouter un cronjob dupliqué
-(sudo crontab -l 2>/dev/null | grep -Fq "$CRON_JOB") || (sudo crontab -l 2>/dev/null; echo "$CRON_JOB") | sudo crontab -
+(crontab -l 2>/dev/null | grep -Fq "$CRON_JOB") || (crontab -l 2>/dev/null; echo "$CRON_JOB") | crontab -
 
 # Ajout des répertoires
 mkdir -p /etc/edutech
