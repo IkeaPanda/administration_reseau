@@ -121,15 +121,23 @@ smbclient -L localhost -U utilisateur
 
 
 
+
 ## 8. État de l'implantation
 
-Le serveur Samba n'est pas encore installé ni configuré.
+Le fichier `smb.conf` contient la configuration prévue des quatre partages :
+- Personnel
+- Enseignants
+- Etudiants
+- Commun
 
-Les éléments suivants restent à réaliser :
+La configuration utilise les groupes Unix résolus par NSS/SSSD pour contrôler les accès. La base `tdbsam` de Samba gère séparément les mots de passe Samba. Les comptes devront donc être préparés dans Samba.
+
+Les éléments suivants restent à réaliser sur le serveur :
 
 - Installer et configurer Samba.
 - Créer les répertoires de partage.
-- Configurer les groupes et les permissions POSIX.
-- Intégrer Samba avec OpenLDAP.
+- Configurer les permissions POSIX.
+- Préparer les comptes Samba et les groupes nécessaires.
 - Configurer les quotas de stockage.
 - Vérifier les accès avec différents comptes utilisateurs.
+

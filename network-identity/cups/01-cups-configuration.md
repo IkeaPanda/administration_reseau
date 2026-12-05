@@ -111,15 +111,23 @@ lpstat -h 192.168.20.1 -t
 
 ## 8. État de l'implantation
 
-Le service CUPS n'est pas encore installé ni configuré.
+Le fichier `cupsd.conf` contient la configuration prévue du serveur CUPS.
 
-Les éléments suivants restent à réaliser :
+Les paramètres prévoient :
+- L'écoute du service sur le port TCP 631.
+- L'accès limité au réseau LAN et à localhost.
+- L'authentification pour les opérations d'administration.
+- La désactivation de l'interface Web.
+- L'utilisation du chiffrement pour les connexions.
 
-- Installer et configurer CUPS.
-- Configurer les imprimantes et les files d'attente.
+Les éléments suivants restent à réaliser sur le serveur :
+
+- Installer CUPS.
+- Appliquer la configuration `cupsd.conf`.
+- Ajouter et configurer les imprimantes.
+- Configurer le partage réseau via IPP.
 - Définir les permissions d'accès.
-- Configurer l'accès réseau sur le port 631.
-- Tester l'impression depuis un poste client du LAN.
+- Vérifier l'accès depuis un poste du LAN.
 
 
 
