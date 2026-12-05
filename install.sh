@@ -46,6 +46,8 @@ WARNINGS=()
 
 # Copie des fichiers
 
+checkfor "docker" "Docker"
+
 # Authentification
 checkfor "sssd" "SSSD"
 safecp "./network-identity/authentication/sssd.conf" "/etc/sssd/sssd.conf"
