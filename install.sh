@@ -11,6 +11,13 @@ safecp() {
 	fi
 }
 
+checkfor() {
+	command -v "$1" >/dev/null
+	if [ "$?" -ne 0 ]; then
+		WARNINGS+=("Avertissement: Paquet contenant $2 n\'est pas installé")
+	fi
+}
+
 if [ "$#" -ne 0 ]; then
 	echo "Utilisation: $(basename $0)" >&2
 	exit 1
@@ -32,9 +39,31 @@ WARNINGS=()
 # Copie des fichiers
 
 # Authentification
+checkfor("sssd" "SSSD")
 safecp /network-identity/authentication/sssd.conf /etc/sssd/sssd.conf
 safecp /network-identity/authentication/common-session /etc/pam.d/common-session
 
+# CUPS
+checkfor("cupsd" "CUPDS")
+
+# DHCP
+checkfor("dhcpd" "DHCPD")
+
+# DNS
+checkfor("named" "Bind9")
+
+# Firewall
+checkfor("ufw" "UFW")
+
+# LDAP
+checkfor("slapd" "LDAP")
+
+# Network
+
+# Samba
+checkfor("testparm" "Samba")
+
+# SSH
 
 # Automatisation
 CRON_JOB="0 2 * * * $(pwd)/backup.sh >> /etc/edutech/backup.log"
