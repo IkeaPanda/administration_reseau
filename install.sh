@@ -64,6 +64,9 @@ checkfor("ufw" "UFW")
 
 # LDAP
 checkfor("slapd" "LDAP")
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# Configuration OpenLDAP
+bash "$SCRIPT_DIR/network-identity/ldap/install-ldap.sh"
 
 # Network
 
