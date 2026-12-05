@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Script d'installation pour les services edutech.local
+
+safecp() {
+	mkdir -p "$2"
+	cp -r "$1" "$2"
+	if [ "$?" -ne 0 ]; then
+		echo "Erreur d'installation." >&2
+		exit 1
+	fi
+}
+
+if [ "$#" -ne 0 ]; then
+	echo "Utilisation: $(basename $0)" >&2
+	exit 1
+fi
+
+read -r -p "Installer les services edutech.local? [Y/N] " REPONSE
+case "$REPONSE" in
+	[yY][eE][sS]|[yY])
+		echo "Installation..."
+	;;
+	*)
+		echo "Arrêt de l'installation..."
+		exit 0
+		;;
+esac
+
+WARNINGS=()
+
+# Copie des fichiers
+
+# Authentification
+safecp /network-identity/authentication/sssd.conf /etc/sssd/sssd.conf
+safecp /network-identity/authentication/common-session /etc/pam.d/common-session
+
+
+# Automatisation
+CRON_JOB="0 2 * * * $(pwd)/backup.sh >> /etc/edutech/backup.log"
+# Ne pas ajouter un cronjob dupliqué
+(crontab -l 2>/dev/null | grep -Fq "$CRON_JOB") || (crontab -l 2>/dev/null; echo "$CRON_JOB") | crontab -
